@@ -7,6 +7,7 @@ import { FormMessage } from '../../../components/FormMessage'
 import { TextField } from '../../../components/TextField'
 import { apiError } from '../../../services/apiError'
 import { login } from '../api/auth'
+import { DevLogin } from '../components/DevLogin'
 
 export function LoginPage() {
   const client = useQueryClient()
@@ -32,6 +33,9 @@ export function LoginPage() {
         <Link to="/forgot-password">Forgot password?</Link>
         <Link to="/register">Create account</Link>
       </p>
+      {import.meta.env.DEV && (
+        <DevLogin busy={signIn.isPending} onPick={(body) => signIn.mutate(body)} />
+      )}
     </form>
   )
 }
