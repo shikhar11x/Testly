@@ -13,5 +13,5 @@ class UserManager(BaseUserManager):
         return user
 
     def create_superuser(self, email, password=None, **extra):
-        extra.update(is_staff=True, is_superuser=True, role="ADMIN")
+        extra.update(is_staff=True, is_superuser=True, role="ADMIN", status="ACTIVE")
         return self.create_user(email, password, **extra)

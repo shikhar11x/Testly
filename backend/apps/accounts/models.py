@@ -13,9 +13,24 @@ class User(AbstractUser, BaseModel):
         DEAN = "DEAN"
         ADMIN = "ADMIN"
 
+    class Status(models.TextChoices):
+        PENDING = "PENDING"
+        ACTIVE = "ACTIVE"
+
     username = None
     email = models.EmailField(unique=True)
     role = models.CharField(max_length=10, choices=Role.choices, default=Role.STUDENT)
+    status = models.CharField(
+        max_length=10, choices=Status.choices, default=Status.PENDING
+    )
+    institution = models.ForeignKey(
+        "institutions.Institution",
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="users",
+    )
+    phone = models.CharField(max_length=15, blank=True)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
