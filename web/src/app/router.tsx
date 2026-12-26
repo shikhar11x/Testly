@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 
+import { ManagePage } from '../features/academics/pages/ManagePage'
 import { UsersPage } from '../features/admin/pages/UsersPage'
 import { GuestOnly } from '../features/auth/components/GuestOnly'
 import { RequireAuth } from '../features/auth/components/RequireAuth'
@@ -30,6 +31,10 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth roles={['ADMIN']} />,
         children: [{ path: '/users', element: <UsersPage /> }],
+      },
+      {
+        element: <RequireAuth roles={['ADMIN', 'DEAN']} />,
+        children: [{ path: '/manage/:resource', element: <ManagePage /> }],
       },
     ],
   },
