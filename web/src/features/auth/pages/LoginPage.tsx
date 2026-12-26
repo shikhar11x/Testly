@@ -1,13 +1,37 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import type { FormEvent } from 'react'
 import { Link } from 'react-router'
 
+import { Button } from '../../../components/Button'
+import { FormMessage } from '../../../components/FormMessage'
+import { TextField } from '../../../components/TextField'
+import { apiError } from '../../../services/apiError'
+import { login } from '../api/auth'
+
 export function LoginPage() {
+  const client = useQueryClient()
+  const signIn = useMutation({
+    mutationFn: login,
+    onSuccess: (user) => client.setQueryData(['session'], user),
+  })
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    signIn.mutate(Object.fromEntries(form) as Record<string, string>)
+  }
+
   return (
-    <>
-      <h1 className="text-2xl font-bold">Sign in</h1>
-      <p className="mt-2 text-muted">Sign-in opens in Phase 2.</p>
-      <Link to="/" className="mt-4 inline-block font-semibold text-primary">
-        Back to home
-      </Link>
-    </>
+    <form onSubmit={submit} className="space-y-4">
+      <h1 className="text-2xl font-bold">Welcome back</h1>
+      <TextField label="Email" name="email" type="email" autoComplete="email" required />
+      <TextField label="Password" name="password" type="password" autoComplete="current-password" required />
+      <FormMessage error={signIn.error ? apiError(signIn.error) : undefined} />
+      <Button type="submit" disabled={signIn.isPending}>Sign in</Button>
+      <p className="flex justify-between text-sm font-semibold text-primary">
+        <Link to="/forgot-password">Forgot password?</Link>
+        <Link to="/register">Create account</Link>
+      </p>
+    </form>
   )
 }

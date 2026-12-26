@@ -1,7 +1,15 @@
 import { createBrowserRouter } from 'react-router'
 
+import { UsersPage } from '../features/admin/pages/UsersPage'
+import { GuestOnly } from '../features/auth/components/GuestOnly'
+import { RequireAuth } from '../features/auth/components/RequireAuth'
+import { ForgotPasswordPage } from '../features/auth/pages/ForgotPasswordPage'
 import { LoginPage } from '../features/auth/pages/LoginPage'
+import { RegisterPage } from '../features/auth/pages/RegisterPage'
+import { ResetPasswordPage } from '../features/auth/pages/ResetPasswordPage'
+import { DashboardPage } from '../features/dashboard/pages/DashboardPage'
 import { HomePage } from '../features/dashboard/pages/HomePage'
+import { ProfilePage } from '../features/profile/pages/ProfilePage'
 import { StatusPage } from '../features/system/pages/StatusPage'
 import { AppLayout } from '../layouts/AppLayout'
 import { AuthLayout } from '../layouts/AuthLayout'
@@ -12,10 +20,31 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/status', element: <StatusPage /> },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: '/dashboard', element: <DashboardPage /> },
+          { path: '/profile', element: <ProfilePage /> },
+        ],
+      },
+      {
+        element: <RequireAuth roles={['ADMIN']} />,
+        children: [{ path: '/users', element: <UsersPage /> }],
+      },
     ],
   },
   {
     element: <AuthLayout />,
-    children: [{ path: '/login', element: <LoginPage /> }],
+    children: [
+      { path: '/reset-password', element: <ResetPasswordPage /> },
+      {
+        element: <GuestOnly />,
+        children: [
+          { path: '/login', element: <LoginPage /> },
+          { path: '/register', element: <RegisterPage /> },
+          { path: '/forgot-password', element: <ForgotPasswordPage /> },
+        ],
+      },
+    ],
   },
 ])

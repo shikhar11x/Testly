@@ -10,6 +10,10 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1 } },
 })
 
+window.addEventListener('testly:expired', () => {
+  queryClient.setQueryData(['session'], null)
+})
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
