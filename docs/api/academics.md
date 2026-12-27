@@ -8,3 +8,5 @@ people/?role=teacher is read-only, for admins and deans.
 
 Writes: admin everywhere. Deans can write courses, classes, subjects,
 topics, enrollments and teaching assignments in their own departments.
+
+GET my-academics/ returns the signed-in student's or teacher's classes and subjects.
