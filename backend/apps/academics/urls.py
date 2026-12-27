@@ -1,6 +1,8 @@
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from . import views
+from .my import MyAcademicsView
 
 router = DefaultRouter()
 for prefix, viewset in [
@@ -17,4 +19,7 @@ for prefix, viewset in [
 ]:
     router.register(prefix, viewset, basename=prefix)
 
-urlpatterns = router.urls
+urlpatterns = [
+    path("my-academics/", MyAcademicsView.as_view(), name="my-academics"),
+    *router.urls,
+]
