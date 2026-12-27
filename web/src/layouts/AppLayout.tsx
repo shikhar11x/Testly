@@ -36,6 +36,9 @@ export function AppLayout() {
           {(user?.role === 'ADMIN' || user?.role === 'DEAN') && (
             <NavLink to="/manage/courses" className={linkClass}>Manage</NavLink>
           )}
+          {user && user.role !== 'STUDENT' && (
+            <NavLink to="/questions" className={linkClass}>Questions</NavLink>
+          )}
           <NavLink to="/status" className={linkClass}>Status</NavLink>
           {user ? (
             <>

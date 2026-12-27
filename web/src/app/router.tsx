@@ -11,6 +11,8 @@ import { ResetPasswordPage } from '../features/auth/pages/ResetPasswordPage'
 import { DashboardPage } from '../features/dashboard/pages/DashboardPage'
 import { HomePage } from '../features/dashboard/pages/HomePage'
 import { ProfilePage } from '../features/profile/pages/ProfilePage'
+import { QuestionEditorPage } from '../features/questions/pages/QuestionEditorPage'
+import { QuestionsPage } from '../features/questions/pages/QuestionsPage'
 import { StatusPage } from '../features/system/pages/StatusPage'
 import { AppLayout } from '../layouts/AppLayout'
 import { AuthLayout } from '../layouts/AuthLayout'
@@ -35,6 +37,17 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth roles={['ADMIN', 'DEAN']} />,
         children: [{ path: '/manage/:resource', element: <ManagePage /> }],
+      },
+      {
+        element: <RequireAuth roles={['TEACHER', 'DEAN', 'ADMIN']} />,
+        children: [{ path: '/questions', element: <QuestionsPage /> }],
+      },
+      {
+        element: <RequireAuth roles={['TEACHER']} />,
+        children: [
+          { path: '/questions/new', element: <QuestionEditorPage /> },
+          { path: '/questions/:id', element: <QuestionEditorPage /> },
+        ],
       },
     ],
   },
