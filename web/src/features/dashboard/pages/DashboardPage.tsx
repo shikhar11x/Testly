@@ -1,5 +1,6 @@
 import type { Role } from '../../../types/user'
 import { useSession } from '../../auth/hooks/useSession'
+import { MyClasses } from '../../courses/components/MyClasses'
 import { FeatureCard } from '../components/FeatureCard'
 
 const tiles: Record<Role, string[]> = {
@@ -19,6 +20,7 @@ export function DashboardPage() {
         <h1 className="text-3xl font-bold">Hi, {user.first_name || user.email}</h1>
         <p className="mt-2">{user.institution} · {user.role}</p>
       </header>
+      {(user.role === 'STUDENT' || user.role === 'TEACHER') && <MyClasses />}
       <div className="grid gap-4 md:grid-cols-3">
         {tiles[user.role].map((title, index) => (
           <FeatureCard
