@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../config/theme/app_colors.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -17,15 +18,15 @@ class RoleHome extends ConsumerWidget {
 
     final tiles = switch (user.role) {
       'STUDENT' => const [
-          (Icons.menu_book_rounded, 'My courses'),
-          (Icons.quiz_rounded, 'Examinations'),
-          (Icons.insights_rounded, 'Results'),
-        ],
+        (Icons.menu_book_rounded, 'My courses'),
+        (Icons.quiz_rounded, 'Examinations'),
+        (Icons.insights_rounded, 'Results'),
+      ],
       'TEACHER' => const [
-          (Icons.groups_rounded, 'My classes'),
-          (Icons.library_books_rounded, 'Question bank'),
-          (Icons.fact_check_rounded, 'Evaluations'),
-        ],
+        (Icons.groups_rounded, 'My classes'),
+        (Icons.library_books_rounded, 'Question bank'),
+        (Icons.fact_check_rounded, 'Evaluations'),
+      ],
       _ => const <(IconData, String)>[],
     };
 
@@ -43,8 +44,13 @@ class RoleHome extends ConsumerWidget {
             FeatureTile(
               icon: icon,
               title: title,
-              subtitle: 'Arrives in a later phase',
+              subtitle: title.startsWith('My ')
+                  ? 'Tap to view'
+                  : 'Arrives in a later phase',
               color: AppColors.primary,
+              onTap: title.startsWith('My ')
+                  ? () => context.push('/courses')
+                  : null,
             ),
         ],
       ],

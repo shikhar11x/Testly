@@ -7,6 +7,7 @@ import '../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/register_screen.dart';
 import '../features/auth/presentation/screens/splash_screen.dart';
+import '../features/courses/presentation/my_courses_screen.dart';
 import '../features/dashboard/presentation/role_home.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/system/presentation/status_screen.dart';
@@ -39,6 +40,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/forgot', builder: (_, _) => const ForgotPasswordScreen()),
       GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
       GoRoute(path: '/status', builder: (_, _) => const StatusScreen()),
+      GoRoute(path: '/courses', builder: (_, _) => const MyCoursesScreen()),
     ],
   );
   ref.onDispose(() {
